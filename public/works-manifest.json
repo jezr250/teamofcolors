@@ -320,7 +320,108 @@
       "width": 800,
       "height": 600
     },
-    "photoOnly": true
+    "photoOnly": true,
+    "caption": "有楽町　阪急メンズ"
+  },
+  {
+    "id": "static-interior-08",
+    "title": "内装・インテリア塗装",
+    "category": {
+      "id": "interior",
+      "name": "内装・インテリア塗装"
+    },
+    "eyecatch": {
+      "url": "/works/interior-08-thumb.webp",
+      "width": 670,
+      "height": 495
+    },
+    "thumb": {
+      "url": "/works/interior-08-thumb.webp",
+      "width": 670,
+      "height": 495
+    },
+    "photoOnly": true,
+    "caption": "六本木ヒルズ"
+  },
+  {
+    "id": "static-interior-12",
+    "title": "内装・インテリア塗装",
+    "category": {
+      "id": "interior",
+      "name": "内装・インテリア塗装"
+    },
+    "eyecatch": {
+      "url": "/works/interior-12.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    "thumb": {
+      "url": "/works/interior-12-thumb.webp",
+      "width": 600,
+      "height": 800
+    },
+    "photoOnly": true,
+    "caption": "六本木ヒルズ"
+  },
+  {
+    "id": "static-interior-13",
+    "title": "内装・インテリア塗装",
+    "category": {
+      "id": "interior",
+      "name": "内装・インテリア塗装"
+    },
+    "eyecatch": {
+      "url": "/works/interior-13.webp",
+      "width": 1477,
+      "height": 1108
+    },
+    "thumb": {
+      "url": "/works/interior-13-thumb.webp",
+      "width": 800,
+      "height": 600
+    },
+    "photoOnly": true,
+    "caption": "六本木ヒルズ"
+  },
+  {
+    "id": "static-interior-15",
+    "title": "内装・インテリア塗装",
+    "category": {
+      "id": "interior",
+      "name": "内装・インテリア塗装"
+    },
+    "eyecatch": {
+      "url": "/works/interior-15.webp",
+      "width": 1477,
+      "height": 1108
+    },
+    "thumb": {
+      "url": "/works/interior-15-thumb.webp",
+      "width": 800,
+      "height": 600
+    },
+    "photoOnly": true,
+    "caption": "銀座アパレルブランド"
+  },
+  {
+    "id": "static-interior-20",
+    "title": "内装・インテリア塗装",
+    "category": {
+      "id": "interior",
+      "name": "内装・インテリア塗装"
+    },
+    "eyecatch": {
+      "url": "/works/interior-20.webp",
+      "width": 1477,
+      "height": 1108
+    },
+    "thumb": {
+      "url": "/works/interior-20-thumb.webp",
+      "width": 800,
+      "height": 600
+    },
+    "photoOnly": true,
+    "caption": "M様　邸宅"
   },
   {
     "id": "static-interior-05",
@@ -342,82 +443,6 @@
     "photoOnly": true
   },
   {
-    "id": "static-interior-08",
-    "title": "内装・インテリア塗装",
-    "category": {
-      "id": "interior",
-      "name": "内装・インテリア塗装"
-    },
-    "eyecatch": {
-      "url": "/works/interior-08-thumb.webp",
-      "width": 670,
-      "height": 495
-    },
-    "thumb": {
-      "url": "/works/interior-08-thumb.webp",
-      "width": 670,
-      "height": 495
-    },
-    "photoOnly": true
-  },
-  {
-    "id": "static-interior-12",
-    "title": "内装・インテリア塗装",
-    "category": {
-      "id": "interior",
-      "name": "内装・インテリア塗装"
-    },
-    "eyecatch": {
-      "url": "/works/interior-12.webp",
-      "width": 1108,
-      "height": 1477
-    },
-    "thumb": {
-      "url": "/works/interior-12-thumb.webp",
-      "width": 600,
-      "height": 800
-    },
-    "photoOnly": true
-  },
-  {
-    "id": "static-interior-13",
-    "title": "内装・インテリア塗装",
-    "category": {
-      "id": "interior",
-      "name": "内装・インテリア塗装"
-    },
-    "eyecatch": {
-      "url": "/works/interior-13.webp",
-      "width": 1477,
-      "height": 1108
-    },
-    "thumb": {
-      "url": "/works/interior-13-thumb.webp",
-      "width": 800,
-      "height": 600
-    },
-    "photoOnly": true
-  },
-  {
-    "id": "static-interior-15",
-    "title": "内装・インテリア塗装",
-    "category": {
-      "id": "interior",
-      "name": "内装・インテリア塗装"
-    },
-    "eyecatch": {
-      "url": "/works/interior-15.webp",
-      "width": 1477,
-      "height": 1108
-    },
-    "thumb": {
-      "url": "/works/interior-15-thumb.webp",
-      "width": 800,
-      "height": 600
-    },
-    "photoOnly": true
-  },
-  {
     "id": "static-interior-17+interior-16",
     "title": "内装・インテリア塗装",
     "category": {
@@ -435,6 +460,7 @@
       "height": 600
     },
     "photoOnly": true,
+    "caption": "六本木ラウンジ",
     "pair": [
       {
         "label": "Before",
@@ -482,6 +508,7 @@
       "height": 600
     },
     "photoOnly": true,
+    "caption": "takイノベーティブ和食",
     "pair": [
       {
         "label": "Before",
@@ -510,25 +537,6 @@
         }
       }
     ]
-  },
-  {
-    "id": "static-interior-20",
-    "title": "内装・インテリア塗装",
-    "category": {
-      "id": "interior",
-      "name": "内装・インテリア塗装"
-    },
-    "eyecatch": {
-      "url": "/works/interior-20.webp",
-      "width": 1477,
-      "height": 1108
-    },
-    "thumb": {
-      "url": "/works/interior-20-thumb.webp",
-      "width": 800,
-      "height": 600
-    },
-    "photoOnly": true
   },
   {
     "id": "static-aging-02",

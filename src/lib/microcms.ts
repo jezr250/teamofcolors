@@ -22,6 +22,7 @@ export type Post = {
   publishedAt?: string;
   photoOnly?: boolean; // 写真のみ＝詳細ページを持たず、ライトボックスで拡大する
   pair?: PairImage[]; // 2枚1組（静的写真のみ）。一覧で2列ぶんの幅のカードにして横並びで出す
+  caption?: string; // 物件名。一覧カードのカテゴリ名の下に出す（無ければ何も出さない）
 };
 
 export type PostListResponse = {
@@ -62,6 +63,7 @@ async function fetchMicroCMS(path: string, params: Record<string, string>) {
 type RawWork = {
   id: string;
   title?: string;
+  caption?: string; // 物件名（テキストフィールド。2026-12-13 追加、未入力の記事は空）
   content?: string;
   // 画像フィールドは image（現行）と eyecatch（将来）の両方を受ける
   image?: { url: string; width?: number; height?: number };
@@ -108,6 +110,7 @@ export function normalizeCmsWork(raw: RawWork): Post {
     id: raw.id,
     title: raw.title || category?.name || "施工実績",
     content: raw.content,
+    caption: raw.caption || undefined,
     eyecatch: img ? cmsImage(img, 1600) : undefined,
     thumb: img ? cmsImage(img, 800) : undefined,
     category,
@@ -149,8 +152,8 @@ export async function getPostList(
     limit: String(Math.max(cmsLimit, 1)),
     offset: String(cmsOffset),
     // 存在しないフィールド名を混ぜてもmicroCMSは無視するだけなので、
-    // 現行スキーマ(image)と将来の拡張(title/eyecatch/tags)をまとめて要求している
-    fields: "id,title,image,eyecatch,category,tags,publishedAt",
+    // 現行スキーマ(image・caption)と将来の拡張(title/eyecatch/tags)をまとめて要求している
+    fields: "id,title,caption,image,eyecatch,category,tags,publishedAt",
     orders: "-publishedAt",
   };
   // categoryは「セレクト」フィールド＝配列で保存されるため equals では一致しない。

@@ -24,6 +24,9 @@ eyecatch / thumb には1枚目を入れておくので、pair を知らない読
 写真は works-selection.json の "thumb_top" に id を書くと、一覧用の thumb だけを上端から 4:3 に
 切り出す（Google ドライブのグリッド表示と同じアングル）。拡大表示用は切らずに全体のまま。
 
+写真の下に物件名を出すときは works-selection.json の "captions" に id → 物件名 を書く。
+組（pairs）の場合は1枚目の id に書く。先方から指示のあった写真だけに付ける（架空の物件名は付けない）。
+
 新しく足した写真を一覧の末尾ではなく前のほうに見せたいときは、works-selection.json の "lead" に
 id を書く。そのカテゴリの単品写真の先頭（組と microCMS の記事のすぐ後ろ）に並ぶ。
 
@@ -130,6 +133,14 @@ def load_pairs() -> list[dict]:
     return data.get("pairs", [])
 
 
+def load_captions() -> dict[str, str]:
+    """物件名を id ごとに返す。"""
+    if not SELECTION.exists():
+        return {}
+    data = json.loads(SELECTION.read_text(encoding="utf-8"))
+    return data.get("captions", {})
+
+
 def load_lead() -> list[str]:
     """カテゴリ内の単品写真の先頭に出す id を、書かれた順に返す。"""
     if not SELECTION.exists():
@@ -218,6 +229,7 @@ def main() -> int:
     thumb_top = load_thumb_top()
     pairs = load_pairs()
     lead = load_lead()
+    captions = load_captions()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     entries = []
@@ -290,6 +302,9 @@ def main() -> int:
                 # microCMS 由来の記事と区別してライトボックス表示にするための目印。
                 "photoOnly": True,
             }
+            # 組にしたときは1枚目のエントリが残るので、物件名もそのまま組カードに付く
+            if work_id in captions:
+                entry["caption"] = captions[work_id]
             if entry["id"] in retired:
                 entry["retired"] = True
             entries.append(entry)
@@ -310,9 +325,9 @@ def main() -> int:
             unknown = sorted(n for n in nums if f"{cat_id}-{n}" not in sources)
             if unknown:
                 print(f"警告: {cat_id} に存在しない番号があります: {', '.join(unknown)}", file=sys.stderr)
-    stray = sorted(work_id for work_id in [*crops, *thumb_top] if work_id not in sources)
+    stray = sorted(work_id for work_id in [*crops, *thumb_top, *captions] if work_id not in sources)
     if stray:
-        print(f"警告: crop / thumb_top に存在しない id があります: {', '.join(stray)}", file=sys.stderr)
+        print(f"警告: crop / thumb_top / captions に存在しない id があります: {', '.join(stray)}", file=sys.stderr)
 
     # 前回生成ぶんで今回使われなかったファイルを掃除（元写真を減らした場合に残骸を残さない）
     removed = 0
