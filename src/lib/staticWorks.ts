@@ -28,6 +28,7 @@ export type StaticWork = {
   // 2枚1組（施工前後など）。build-works-images.py が works-selection.json の pairs から作る。
   // eyecatch / thumb には1枚目が入っているので、pair を見ない読み手には1枚の写真として通る
   pair?: PairImage[];
+  caption?: string; // 物件名。works-selection.json の captions から入る
   retired?: boolean; // microCMSへ移行済み。一覧から外す
 };
 

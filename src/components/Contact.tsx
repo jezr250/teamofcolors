@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import OrderFlow from "./OrderFlow";
 import {
+  SITE_TEL,
+  SITE_TEL_HREF,
   SITE_BUSINESS_HOURS,
   SITE_CLOSED_DAYS,
 } from "@/lib/siteConfig";
@@ -175,19 +177,18 @@ export default function Contact() {
         {/* TEL */}
         <div id="contact-tel" className="mt-12 pt-10 border-t border-white/8 text-center">
           {/* 金の小ラベル＝セクション名（ハンバーガーメニューの「TEL」と一致させる）。
-              ラベル・受付条件・番号の3段構成だが、番号は非公開中なので
-              代わりに一言だけ添えている（siteConfig.ts のコメント参照） */}
+              ラベル・番号・営業時間の3段。番号を主役にして先に出し、
+              営業時間の表記はフッターと揃える（2026-12-13 ユーザー指示） */}
           <p className="type-label text-gold mb-3">
             TEL
           </p>
-          <p className="type-body text-white/60 mb-4">
-            {SITE_BUSINESS_HOURS}／定休日 {SITE_CLOSED_DAYS}
-          </p>
-          {/* スマホでは1行に収まらないので、文の切れ目で折り返す（途中で切れないように） */}
-          <p className="type-body-sm text-white/40">
-            お電話でのお問い合わせは準備中です。
-            <br className="md:hidden" />
-            上のフォームをご利用ください。
+          <a href={SITE_TEL_HREF}
+            className="inline-block font-label type-heading text-white/55 tracking-[0.2em] mb-3
+                       hover:text-gold active:text-gold transition-colors">
+            {SITE_TEL}
+          </a>
+          <p className="type-body text-white/60">
+            営業時間 {SITE_BUSINESS_HOURS}／定休日 {SITE_CLOSED_DAYS}
           </p>
         </div>
       </div>

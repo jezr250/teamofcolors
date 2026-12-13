@@ -121,17 +121,29 @@ export default function PostArchive({ apiPath, detailPath, category }: Props) {
                 "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")
       )}
 
-      <div className="p-5 md:p-6">
+      {/* 物件名。先方から指示のあった写真だけに付き、写真の直下・中央に出す（2026-11-27 修正依頼 03）。
+          組カードは2枚とも同じ現場なので、片方の写真ではなく2枚全体の中央に置く（2026-12-13 ユーザー判断）。
+          カードの主役なので、サービス名より大きいカード見出しの文字にする（同日ユーザー指示） */}
+      {post.photoOnly && post.caption && (
+        <p className="px-5 md:px-6 pt-4 text-center type-card-title text-white/90">
+          {post.caption}
+        </p>
+      )}
+
+      {/* mt-auto: 文字の段をカードの下端に寄せる。同じ行のカードは高さが揃うので、
+          物件名の有無で CATEGORY の段が上下にずれない */}
+      <div className="mt-auto p-5 md:p-6">
         {post.photoOnly ? (
-          // 写真のみ — 架空の物件名は付けず、サービス名だけを出す
-          <>
-            <p className="type-meta uppercase tracking-[0.25em] text-gold mb-2">
+          // 写真のみ — 架空の物件名は付けず、サービス名だけを出す（物件名は写真の直下に別に出す）。
+          // ラベルとサービス名は1行に並べ、サービス名は物件名より一段小さくする（2026-12-13 ユーザー指示）
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <p className="type-meta uppercase tracking-[0.25em] text-gold">
               Category
             </p>
-            <h3 className="type-card-title text-white/90">
+            <h3 className="type-body-sm text-white/75">
               {post.category?.name ?? post.title}
             </h3>
-          </>
+          </div>
         ) : (
           <>
             <div className="flex items-center gap-3 mb-3">
@@ -164,7 +176,7 @@ export default function PostArchive({ apiPath, detailPath, category }: Props) {
   );
 
   // hover 演出は遷移先を持つ記事カードだけに付ける（group は <a> 側で足す）
-  const cardClass = "relative block w-full text-left bg-[#0a0a0a] overflow-hidden";
+  const cardClass = "relative flex flex-col w-full text-left bg-[#0a0a0a] overflow-hidden";
 
   return (
     <>

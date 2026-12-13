@@ -24,6 +24,12 @@ eyecatch / thumb には1枚目を入れておくので、pair を知らない読
 写真は works-selection.json の "thumb_top" に id を書くと、一覧用の thumb だけを上端から 4:3 に
 切り出す（Google ドライブのグリッド表示と同じアングル）。拡大表示用は切らずに全体のまま。
 
+写真の下に物件名を出すときは works-selection.json の "captions" に id → 物件名 を書く。
+組（pairs）の場合は1枚目の id に書く。先方から指示のあった写真だけに付ける（架空の物件名は付けない）。
+
+新しく足した写真を一覧の末尾ではなく前のほうに見せたいときは、works-selection.json の "lead" に
+id を書く。そのカテゴリの単品写真の先頭（組と microCMS の記事のすぐ後ろ）に並ぶ。
+
 マニフェストは Next（src/lib/staticWorks.ts）と Xserver の PHP
 （server/lib/microcms.php）の両方が読む唯一の実績リスト。二重管理を避けるため
 JSON 1ファイルに集約している。
@@ -127,6 +133,40 @@ def load_pairs() -> list[dict]:
     return data.get("pairs", [])
 
 
+def load_captions() -> dict[str, str]:
+    """物件名を id ごとに返す。"""
+    if not SELECTION.exists():
+        return {}
+    data = json.loads(SELECTION.read_text(encoding="utf-8"))
+    return data.get("captions", {})
+
+
+def load_lead() -> list[str]:
+    """カテゴリ内の単品写真の先頭に出す id を、書かれた順に返す。"""
+    if not SELECTION.exists():
+        return []
+    data = json.loads(SELECTION.read_text(encoding="utf-8"))
+    return data.get("lead", [])
+
+
+def apply_lead(entries: list[dict], lead: list[str]) -> list[dict]:
+    """lead の写真を、同じカテゴリの先頭へ移す（ほかの並びは保つ）。
+
+    一覧は「組 → microCMS → 単品」の順で組み立てられ、組はマニフェスト上の位置に関係なく
+    先頭へ回されるので、カテゴリの先頭に置けば「単品の先頭」になる。
+    """
+    order = {f"static-{work_id}": i for i, work_id in enumerate(lead)}
+    missing = [i for i in order if i not in {e["id"] for e in entries}]
+    if missing:
+        print(f"警告: lead に未公開または存在しない id があります: {', '.join(missing)}", file=sys.stderr)
+    result: list[dict] = []
+    for cat_id in dict.fromkeys(e["category"]["id"] for e in entries):
+        group = [e for e in entries if e["category"]["id"] == cat_id]
+        head = sorted((e for e in group if e["id"] in order), key=lambda e: order[e["id"]])
+        result += head + [e for e in group if e["id"] not in order]
+    return result
+
+
 def merge_pairs(entries: list[dict], pairs: list[dict]) -> list[dict]:
     """組にした2枚を1エントリにまとめる。1枚目のエントリを書き換え、2枚目は一覧から消す。"""
     by_id = {e["id"]: e for e in entries}
@@ -188,6 +228,8 @@ def main() -> int:
     crops = load_crops()
     thumb_top = load_thumb_top()
     pairs = load_pairs()
+    lead = load_lead()
+    captions = load_captions()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     entries = []
@@ -260,11 +302,15 @@ def main() -> int:
                 # microCMS 由来の記事と区別してライトボックス表示にするための目印。
                 "photoOnly": True,
             }
+            # 組にしたときは1枚目のエントリが残るので、物件名もそのまま組カードに付く
+            if work_id in captions:
+                entry["caption"] = captions[work_id]
             if entry["id"] in retired:
                 entry["retired"] = True
             entries.append(entry)
 
     entries = merge_pairs(entries, pairs)
+    entries = apply_lead(entries, lead)
 
     MANIFEST.write_text(
         json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -279,9 +325,9 @@ def main() -> int:
             unknown = sorted(n for n in nums if f"{cat_id}-{n}" not in sources)
             if unknown:
                 print(f"警告: {cat_id} に存在しない番号があります: {', '.join(unknown)}", file=sys.stderr)
-    stray = sorted(work_id for work_id in [*crops, *thumb_top] if work_id not in sources)
+    stray = sorted(work_id for work_id in [*crops, *thumb_top, *captions] if work_id not in sources)
     if stray:
-        print(f"警告: crop / thumb_top に存在しない id があります: {', '.join(stray)}", file=sys.stderr)
+        print(f"警告: crop / thumb_top / captions に存在しない id があります: {', '.join(stray)}", file=sys.stderr)
 
     # 前回生成ぶんで今回使われなかったファイルを掃除（元写真を減らした場合に残骸を残さない）
     removed = 0

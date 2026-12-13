@@ -12,6 +12,8 @@ import {
   COMPANY_MAJOR_CLIENTS,
   SITE_POSTAL_CODE,
   SITE_ADDRESS,
+  SITE_TEL,
+  SITE_TEL_HREF,
   SITE_BUSINESS_HOURS,
   SITE_CLOSED_DAYS,
 } from "@/lib/siteConfig";
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 // 会社概要の表。値が確定していない項目（設立年月日・資本金など）は
-// 憶測で埋めず、判明した時点で行を足す。電話番号は非公開中（siteConfig.ts のコメント参照）。
+// 憶測で埋めず、判明した時点で行を足す。
 const PROFILE_ROWS: { label: string; value: React.ReactNode }[] = [
   { label: "会社名", value: COMPANY_NAME },
   { label: "代表取締役", value: COMPANY_CEO },
@@ -36,6 +38,14 @@ const PROFILE_ROWS: { label: string; value: React.ReactNode }[] = [
         <br className="md:hidden" />
         <span className="md:ml-2">{SITE_ADDRESS}</span>
       </>
+    ),
+  },
+  {
+    label: "電話番号",
+    value: (
+      <a href={SITE_TEL_HREF} className="hover:text-gold transition-colors">
+        {SITE_TEL}
+      </a>
     ),
   },
   { label: "営業時間", value: SITE_BUSINESS_HOURS },
@@ -89,6 +99,7 @@ export default function CompanyPage() {
       streetAddress: "芹が谷3-6-3",
       addressCountry: "JP",
     },
+    telephone: SITE_TEL,
     openingHours: "Mo-Sa 09:00-17:00",
   };
 
