@@ -304,6 +304,25 @@
     "photoOnly": true
   },
   {
+    "id": "static-interior-21",
+    "title": "内装・インテリア塗装",
+    "category": {
+      "id": "interior",
+      "name": "内装・インテリア塗装"
+    },
+    "eyecatch": {
+      "url": "/works/interior-21.webp",
+      "width": 1478,
+      "height": 1108
+    },
+    "thumb": {
+      "url": "/works/interior-21-thumb.webp",
+      "width": 800,
+      "height": 600
+    },
+    "photoOnly": true
+  },
+  {
     "id": "static-interior-05",
     "title": "内装・インテリア塗装",
     "category": {

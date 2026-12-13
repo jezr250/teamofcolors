@@ -24,6 +24,9 @@ eyecatch / thumb には1枚目を入れておくので、pair を知らない読
 写真は works-selection.json の "thumb_top" に id を書くと、一覧用の thumb だけを上端から 4:3 に
 切り出す（Google ドライブのグリッド表示と同じアングル）。拡大表示用は切らずに全体のまま。
 
+新しく足した写真を一覧の末尾ではなく前のほうに見せたいときは、works-selection.json の "lead" に
+id を書く。そのカテゴリの単品写真の先頭（組と microCMS の記事のすぐ後ろ）に並ぶ。
+
 マニフェストは Next（src/lib/staticWorks.ts）と Xserver の PHP
 （server/lib/microcms.php）の両方が読む唯一の実績リスト。二重管理を避けるため
 JSON 1ファイルに集約している。
@@ -127,6 +130,32 @@ def load_pairs() -> list[dict]:
     return data.get("pairs", [])
 
 
+def load_lead() -> list[str]:
+    """カテゴリ内の単品写真の先頭に出す id を、書かれた順に返す。"""
+    if not SELECTION.exists():
+        return []
+    data = json.loads(SELECTION.read_text(encoding="utf-8"))
+    return data.get("lead", [])
+
+
+def apply_lead(entries: list[dict], lead: list[str]) -> list[dict]:
+    """lead の写真を、同じカテゴリの先頭へ移す（ほかの並びは保つ）。
+
+    一覧は「組 → microCMS → 単品」の順で組み立てられ、組はマニフェスト上の位置に関係なく
+    先頭へ回されるので、カテゴリの先頭に置けば「単品の先頭」になる。
+    """
+    order = {f"static-{work_id}": i for i, work_id in enumerate(lead)}
+    missing = [i for i in order if i not in {e["id"] for e in entries}]
+    if missing:
+        print(f"警告: lead に未公開または存在しない id があります: {', '.join(missing)}", file=sys.stderr)
+    result: list[dict] = []
+    for cat_id in dict.fromkeys(e["category"]["id"] for e in entries):
+        group = [e for e in entries if e["category"]["id"] == cat_id]
+        head = sorted((e for e in group if e["id"] in order), key=lambda e: order[e["id"]])
+        result += head + [e for e in group if e["id"] not in order]
+    return result
+
+
 def merge_pairs(entries: list[dict], pairs: list[dict]) -> list[dict]:
     """組にした2枚を1エントリにまとめる。1枚目のエントリを書き換え、2枚目は一覧から消す。"""
     by_id = {e["id"]: e for e in entries}
@@ -188,6 +217,7 @@ def main() -> int:
     crops = load_crops()
     thumb_top = load_thumb_top()
     pairs = load_pairs()
+    lead = load_lead()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     entries = []
@@ -265,6 +295,7 @@ def main() -> int:
             entries.append(entry)
 
     entries = merge_pairs(entries, pairs)
+    entries = apply_lead(entries, lead)
 
     MANIFEST.write_text(
         json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
