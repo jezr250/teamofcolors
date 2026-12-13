@@ -5,3 +5,6 @@
 User-agent: *
 Disallow: /api/
 Disallow: /admin/
+
+# ページ一覧（Google Search Console にも送信する）
+Sitemap: https://teamofcolors.jp/sitemap.xml

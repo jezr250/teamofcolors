@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 検索エンジン向けのページ一覧。Google Search Console に送信する（2026-12-13 作成）。
+     ページを増やしたらここにも足す。本番は末尾スラッシュ付きの URL（next.config の trailingSlash）。
+     施工実績のカテゴリ別（/works/?category=...）は同じページの絞り込みなので載せない。 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://teamofcolors.jp/</loc>
+  </url>
+  <url>
+    <loc>https://teamofcolors.jp/works/</loc>
+  </url>
+  <url>
+    <loc>https://teamofcolors.jp/company/</loc>
+  </url>
+</urlset>
