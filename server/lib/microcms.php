@@ -123,6 +123,10 @@ function normalizeCmsWork(array $raw): array
         $post['eyecatch'] = cmsImage($img, 1600);
         $post['thumb']    = cmsImage($img, 800);
     }
+    // 物件名（テキストフィールド。2026-12-13 追加、未入力の記事は空）。一覧で写真の直下に出す
+    if (!empty($raw['caption'])) {
+        $post['caption'] = $raw['caption'];
+    }
     if (!empty($raw['content'])) {
         $post['content'] = $raw['content'];
     }
@@ -220,8 +224,8 @@ function handlePostsRequest(string $endpoint): never
             'limit'  => max($cmsLimit, 1),
             'offset' => $cmsOffset,
             // 存在しないフィールド名を混ぜてもmicroCMSは無視するだけなので、
-            // 現行スキーマ(image)と将来の拡張(title/eyecatch/tags)をまとめて要求している
-            'fields' => 'id,title,image,eyecatch,category,tags,publishedAt',
+            // 現行スキーマ(image・caption)と将来の拡張(title/eyecatch/tags)をまとめて要求している
+            'fields' => 'id,title,caption,image,eyecatch,category,tags,publishedAt',
             'orders' => '-publishedAt',
         ];
         // categoryは「セレクト」フィールド＝配列で保存されるため equals では一致しない。
